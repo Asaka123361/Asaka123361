@@ -18,6 +18,8 @@ I integrated the egg’s movement and built the kitchen level. Rolling changes t
 
 ## Code samples
 
+[![Gameplay checks](https://github.com/Asaka123361/Asaka123361/actions/workflows/samples.yml/badge.svg?branch=main)](https://github.com/Asaka123361/Asaka123361/actions/workflows/samples.yml)  Web physics and five .NET console sessions run on GitHub Actions.
+
 | Project | What to look for | Run it with |
 | --- | --- | --- |
 | [A Toda Cáscara](https://github.com/Asaka123361/Asaka123361/tree/main/projects/a-toda-cascara) | Queued input, ground contacts, level transitions and best times | Unity 6 or the offline web demo |
