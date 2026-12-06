@@ -1,36 +1,45 @@
 # Eduardo Reyes Romero
 
-**Junior gameplay programmer | Unity & C# | Game systems and level design**
+**Junior gameplay programmer · Unity 6 & C# · Mexico City**
 
-I'm a video game development engineering student at AMERIKE, based in Mexico. My background combines programming, level design, 2D animation and 3D modeling. I enjoy building mechanics that teach players through play and working in multidisciplinary teams.
+I build 2D movement systems and design levels around what the player can do. I study Game Development Engineering at AMERIKE and bring a background in 2D animation and 3D modeling. I'm looking for a junior gameplay role or internship, preferably remote.
 
-[Playable games and portfolio on itch.io](https://rina21.itch.io/)
+[Play my games](https://rina21.itch.io/) · [LinkedIn](https://www.linkedin.com/in/eduardo-reyes-romero-7870a3212/) · [Español](https://github.com/Asaka123361/Asaka123361/blob/main/README.es.md)
 
-## Selected projects
+## A Toda Cáscara — what changes when you roll?
 
-| Project | Engine | My contribution |
+[![Two eggs racing across a kitchen in the playable web adaptation. The target speeds are 8 and 14 units per second.](https://raw.githubusercontent.com/Asaka123361/Asaka123361/main/docs/kitchen-sprint.png)](https://github.com/Asaka123361/Asaka123361/tree/main/projects/a-toda-cascara)
+
+I integrated the egg’s movement and built the kitchen level. Rolling changes the target from **8 to 14 units per second**. Acceleration makes the run-up part of the puzzle. The playable web study above lets you compare the same jump at both speeds.
+
+[Play the Windows build](https://rina21.itch.io/a-toda-cascara) · [Read the controller](https://github.com/Asaka123361/Asaka123361/blob/main/projects/a-toda-cascara/V10/Scripts/MovimientoHuevo.cs) · [Run the Unity sample](https://github.com/Asaka123361/Asaka123361/tree/main/projects/a-toda-cascara/Unity) · [Download all samples](https://github.com/Asaka123361/Asaka123361/archive/refs/heads/main.zip)
+
+**Quick start:** extract the ZIP and open `projects/a-toda-cascara/Web/index.html` in your browser. Select **Compare runs** or play with A/D, Shift and Space. No installation required.
+
+## Code samples
+
+| Project | What to look for | Run it with |
 | --- | --- | --- |
-| [A Toda Cáscara](https://rina21.itch.io/a-toda-cascara) | Unity / C# | Player movement, jumping, rolling and kitchen level design |
-| [KAXEN](https://lob-n.itch.io/axem) | RPG Maker MV | Exploration mechanics, level design and visual integration |
-| [The Final Mask](https://danny-space-01.itch.io/the-final-mask) | RPG | Programming and visual assets in a team project |
-| [The Maze](https://rina21.itch.io/the-maze) | Bitsy | Solo browser game |
-| [Silent Light](https://ingridn.itch.io/sacramentum) | Game jam | Team project; illustration contribution |
+| [A Toda Cáscara](https://github.com/Asaka123361/Asaka123361/tree/main/projects/a-toda-cascara) | Queued input, ground contacts, level transitions and best times | Unity 6 or the offline web demo |
+| [Caracol](https://github.com/Asaka123361/Asaka123361/tree/main/projects/snail-climb) | Wall detection, climbing and a cancellable ledge transition | Unity 6, 2D |
+| [Turn-based RPG](https://github.com/Asaka123361/Asaka123361/tree/main/projects/turn-based-rpg) | Character classes, item limits and turn order, with five test scenarios | .NET 10 |
+| [Unity UI clicker](https://github.com/Asaka123361/Asaka123361/tree/main/projects/unity-ui) | Left and right clicks share one scoring event | Unity UI |
 
-KAXEN was included in the [Underwater Heritage collection](https://itch.io/c/4892719/patrimonio-subacutico) by Conservación-INAH.
+## More games
 
-## Technical focus
+| Game | My contribution | Status |
+| --- | --- | --- |
+| [KAXEN](https://lob-n.itch.io/axem) | Co-designed underwater exploration routes and integrated visual assets in RPG Maker MV | Windows demo |
+| [The maze](https://rina21.itch.io/the-maze) | Built a solo Bitsy adventure where inventory changes dialogue and unlocks a route | Play in browser |
+| [The Final Mask](https://danny-space-01.itch.io/the-final-mask) | Contributed programming, in-game artwork and promotional materials to a turn-based horror RPG | In development |
+| [Silent Light](https://ingridn.itch.io/sacramentum) | Worked as an illustrator on a four-person team | Released |
 
-- Unity, C# and gameplay systems
-- 2D movement, collisions, UI and scene flow
-- Level design, prototyping and playtesting
-- RPG Maker MV, Adobe Illustrator, Adobe Animate and After Effects
+Conservación-INAH included **KAXEN** in its [underwater heritage collection](https://itch.io/c/4892719/patrimonio-subacutico). In the demo, guiding a robot to a fossil and scanning it unlocks a scientific record.
 
-## Education and community
+## Background
 
-- Universidad AMERIKE — Video Game Development Engineering (in progress)
-- Previous video game development studies at Universidad ESDIE
-- Partial studies in 2D animation and 3D modeling at ESCENA Animación
-- Global Game Jam Mexico 2026, Mini Game Work Jam 2026 (INAH/ESDIE), and Spooky Jam 2026
-- ESDIE masterclasses: Godot, itch.io and MetaHuman Creator; Code.org Hour of A.I.
+- Game Development Engineering at AMERIKE, with previous coursework at ESDIE and ESCENA Animación.
+- Global Game Jam México, Mini Game Work Jam on underwater heritage and Spooky Jam in 2026.
+- C#, Unity 2D, RPG Maker MV, Bitsy, Illustrator, Animate and After Effects. Native Spanish and advanced English.
 
-Open to junior gameplay programming opportunities and internships. Spanish (native), English (advanced).
+[Project credits and verification notes](https://github.com/Asaka123361/Asaka123361/blob/main/docs/verification.md)

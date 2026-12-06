@@ -1,0 +1,29 @@
+# Unity editor caches and player builds
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+*.unitypackage
+*.apk
+*.aab
+
+# .NET, editors and local settings
+*.csproj.user
+*.sln
+*.suo
+*.user
+.vs/
+.idea/
+.vscode/
+bin/
+obj/
+node_modules/
+.DS_Store
+Thumbs.db
+.env
+.env.*

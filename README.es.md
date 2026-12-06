@@ -1,0 +1,35 @@
+# Eduardo Reyes Romero
+
+**Programador junior de gameplay con Unity 6 y C# en Ciudad de México**
+
+Estudio Ingeniería en Desarrollo de Videojuegos en AMERIKE. Me interesa cómo una decisión de programación cambia la forma de recorrer un nivel. Busco mi primera oportunidad profesional en gameplay, de preferencia a distancia.
+
+[Mis juegos en itch.io](https://rina21.itch.io/) · [LinkedIn](https://www.linkedin.com/in/eduardo-reyes-romero-7870a3212/) · [English](README.md)
+
+## Prueba la mecánica de A Toda Cáscara
+
+![Comparación de carrera y rodada en una cocina de la adaptación web](docs/kitchen-sprint.png)
+
+[Descarga los ejemplos](https://github.com/Asaka123361/Asaka123361/archive/refs/heads/main.zip), descomprime el archivo y abre `projects/a-toda-cascara/Web/index.html`. Con **Compare runs** puedes ver dos recorridos. Para jugar usa A/D o las flechas, Shift para rodar, Espacio para saltar y R para reiniciar.
+
+En el [juego para Windows](https://rina21.itch.io/a-toda-cascara) integré el movimiento del huevo y monté los obstáculos de la cocina. Al rodar, la velocidad objetivo pasa de 8 a 14 unidades por segundo. Como la aceleración es gradual, también importa dónde empiezas a tomar impulso.
+
+## Código que puedes revisar
+
+| Proyecto | Qué hace | Por dónde empezar |
+| --- | --- | --- |
+| [A Toda Cáscara](projects/a-toda-cascara/) | Movimiento, colisiones y tiempos por nivel | [Controlador V10](projects/a-toda-cascara/V10/Scripts/MovimientoHuevo.cs) y [escena mínima de Unity](projects/a-toda-cascara/Unity/) |
+| [Caracol](projects/snail-climb/) | Detecta paredes y permite trepar y pasar al borde superior | [Lógica de escalada](projects/snail-climb/EscaladaCaracol.cs) |
+| [RPG por turnos](projects/turn-based-rpg/) | Combate de consola con tres clases y pociones | Ejecuta `dotnet run` en su carpeta con el SDK de .NET 10 |
+| [Interfaz de Unity](projects/unity-ui/) | Permite sumar con ambos botones del mouse sin duplicar el evento | [Componente del botón](projects/unity-ui/InflarTeto.cs) |
+
+## Juegos publicados y colaboraciones
+
+- [KAXEN](https://lob-n.itch.io/axem). Codiseñé recorridos submarinos e integré recursos visuales. Conservación-INAH incluyó la demo en su [colección de patrimonio subacuático](https://itch.io/c/4892719/patrimonio-subacutico).
+- [The maze](https://rina21.itch.io/the-maze). Creé esta aventura individual en Bitsy. El monje comprueba el inventario antes de entregar una llave. Se puede jugar en el navegador.
+- [The Final Mask](https://danny-space-01.itch.io/the-final-mask). Colaboré en programación, arte y materiales promocionales para un RPG de terror por turnos.
+- [Silent Light](https://ingridn.itch.io/sacramentum). Participé como dibujante en un equipo de cuatro personas.
+
+Estudié previamente en ESDIE y ESCENA Animación. En 2026 participé en Global Game Jam México, Mini Game Work Jam de patrimonio subacuático y Spooky Jam. Trabajo en español e inglés.
+
+[Créditos y pruebas de los ejemplos](docs/verification.md)
