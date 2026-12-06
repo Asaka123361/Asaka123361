@@ -1,0 +1,29 @@
+name: Gameplay checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/a-toda-cascara/Web/**'
+      - 'projects/turn-based-rpg/**'
+      - '.github/workflows/samples.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check movement, landing and finish order
+        run: node projects/a-toda-cascara/Web/test.mjs
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Compile the RPG and play five console sessions
+        run: python3 projects/turn-based-rpg/smoke-test.py
