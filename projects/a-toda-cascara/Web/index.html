@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Toda Cáscara · Kitchen sprint</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8ef;color:#202f31;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:clamp(15px,3.5vw,44px) 24px 25px}
+header,nav,.hud,.tips,footer,.actions,.controls,.tabs{display:flex;align-items:center;gap:16px}
+header,nav,footer,.tips{justify-content:space-between}
+header{margin-bottom:26px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(31px,5.4vw,65px);font-weight:900;line-height:1.06;letter-spacing:-.055em}
+h2{font-size:clamp(20px,2.1vw,28px);line-height:1.2;letter-spacing:-.035em}
+.eyebrow,.stat,.tag{font-weight:750;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{color:#956034;margin-bottom:6px}
+a{color:#135e5b;text-underline-offset:3px}
+button,.download{border:none;cursor:pointer;font:inherit;font-weight:680;background:transparent;color:inherit;border-radius:9px}
+button{min-height:42px;padding:9px 15px}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #b84216;outline-offset:3px}
+button:hover,.download:hover{filter:brightness(.91)}
+.download{background:#1b3537;color:#fffdfa;text-decoration:none;padding:12px 18px;white-space:nowrap}
+.download span{margin-left:12px;color:#ffd571}
+nav{margin-bottom:12px}
+.tabs{background:#e6e6da;padding:4px;gap:3px;border-radius:12px}
+.tabs button{font-size:14px}
+.tabs button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #2222}
+.stage{border-radius:18px;overflow:hidden;box-shadow:0 3px 0 #203b3b,0 12px 25px #543b1e10;background:#1b3537}
+.hud{padding:9px 20px;background:#1b3537;color:#fff;gap:28px}
+.stat{color:#c4dcda;font-size:11px;letter-spacing:.09em}
+output{font:700 19px/1.2 ui-monospace,monospace;letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:inline-block;margin-left:7px;color:#fff}
+.hud .tag{display:flex;align-items:center;gap:7px;margin-right:auto;color:#fbd272}
+.tag::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+#reset{border:1px solid #638383;padding:6px 13px;font-size:14px;min-height:36px;color:#fff}
+#reset:hover{background:#426261}
+canvas{display:block;width:100%;height:auto;outline-offset:-5px!important;background:#b9dbd4}
+.tips{margin:22px 1px 15px;align-items:center;flex-wrap:wrap;gap:14px}
+#hint{font-size:16px;font-weight:600}
+.controls{gap:20px;font-size:14px}
+kbd{display:inline-block;padding:2px 7px;border-radius:5px;border:1px solid #c4c5b8;border-bottom-width:3px;background:#fffdf7;color:#223a3a;font:650 13px/1.5 system-ui}
+.controls span{white-space:nowrap}
+.actions{display:none;justify-content:space-between;gap:7px;user-select:none;-webkit-user-select:none}
+.actions button{flex:1;height:60px;border:1px solid #c9cabc;box-shadow:0 3px #c9cabc;background:#fff;touch-action:none}
+.actions button:last-child{background:#ffcb69}
+.actions button[data-down=true]{transform:translateY(3px);box-shadow:none}
+footer{border-top:1px solid #d9d9ce;padding-top:17px;margin-top:24px;align-items:flex-start;color:#526261;font-size:14px}
+footer p{max-width:760px}
+footer a{white-space:nowrap;font-weight:650}
+[hidden]{display:none!important}
+@media(pointer:coarse),(max-width:820px){.actions{display:flex}.controls{display:none}.actions button{touch-action:none}.tips{margin:15px 0}}
+@media(max-width:680px){
+ main{padding:19px 10px}header{margin-bottom:18px;gap:8px;flex-wrap:wrap}.eyebrow{font-size:9px}
+ .download{font-size:13px;padding:9px 12px}.download span{margin-left:4px}
+ nav{gap:5px}.tabs button{font-size:12px;padding:5px 8px;min-height:34px}
+ .hud{gap:8px;justify-content:space-between;padding:7px 9px}.hud .tag{display:none}
+ .stat{font-size:9px;letter-spacing:0}.stat output{font-size:14px;margin-left:3px}#reset{padding:4px 7px;min-height:32px;font-size:12px}
+ .stage{border-radius:12px}#hint{font-size:14px}.actions button{padding:4px 7px;height:50px}
+ footer{flex-wrap:wrap;font-size:13px}h2{font-size:18px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="eyebrow">Eduardo Reyes Romero / Gameplay study</p><h1>A Toda Cáscara</h1></div>
+    <a class="download" href="https://rina21.itch.io/a-toda-cascara" target="_blank" rel="noopener">Full game for Windows <span aria-hidden="true">↗</span></a>
+  </header>
+  <nav aria-label="Demo mode">
+    <h2>Kitchen sprint</h2>
+    <div class="tabs">
+      <button id="play" aria-pressed="true">Play</button>
+      <button id="compare" aria-pressed="false">Compare runs</button>
+    </div>
+  </nav>
+  <section class="stage" aria-label="Play area">
+    <div class="hud">
+      <div class="tag" id="state">Ready</div>
+      <div class="stat"><span id="label1">Speed</span><output id="first">0.0 u/s</output></div>
+      <div class="stat"><span id="label2">Time</span><output id="second">0.00 s</output></div>
+      <div class="stat" id="bestStat">Best<output id="best">—</output></div>
+      <button id="reset" aria-label="Restart run">↻ Restart</button>
+    </div>
+    <canvas id="game" width="1200" height="444" tabindex="0" aria-label="Platform course. Move with arrows or A and D. Hold Shift to roll. Press Space to jump over the sink and reach the flag. R restarts.">This demo requires Canvas support.</canvas>
+  </section>
+  <div class="tips">
+    <p id="hint" role="status">Roll down the ramp. Jump over the sink to reach the flag.</p>
+    <div class="controls" id="keys"><span><kbd>←</kbd> <kbd>→</kbd> Move</span><span><kbd>Shift</kbd> Roll</span><span><kbd>Space</kbd> Jump</span><span><kbd>R</kbd> Restart</span></div>
+  </div>
+  <div class="actions" id="pad" aria-label="Touch controls">
+    <button data-key="left" aria-label="Move left">←</button><button data-key="right" aria-label="Move right">→</button>
+    <button data-key="roll">Roll</button><button data-key="jump">Jump</button>
+  </div>
+  <footer>
+    <p>Offline web adaptation of the Unity 6 movement controller. Rolling raises the target speed from 8 to 14 units per second. Compare both runs on the same course with identical jump timing by position.</p>
+    <a href="https://rina21.itch.io/" target="_blank" rel="noopener">More games ↗</a>
+  </footer>
+</main>
+<script id="physics">
+'use strict';
+// Horizontal settings follow MovimientoHuevo.cs (V10). This web study uses
+// a simplified height field and vertical integration instead of Unity contacts.
+const DT = 1 / 50;
+const COURSE = [[0,2.5],[4,2.5],[10,0],[15,0],[21,1.5],[27,1.5],[30,1.5],[40,1.5]];
+const GAP = [27,30], FINISH = 36.5, TAKEOFF = 25.8;
+function heightAt(x) {
+  if (x > GAP[0] && x < GAP[1]) return -Infinity;
+  for (let i = 1; i < COURSE.length; ++i) {
+    const [x0, y0] = COURSE[i-1], [x1, y1] = COURSE[i];
+    if (x <= x1) return y0 + (x-x0) * (y1-y0) / (x1-x0);
+  }
+  return 1.5;
+}
+function newRun() {
+  return {x:2.1, y:heightAt(2.1), vx:0, vy:0, grounded:true, steps:0, status:'ready', rolling:false};
+}
+function approach(current, target, delta) {
+  return current + Math.max(-delta, Math.min(target - current, delta));
+}
+function advance(s, dir, roll, jump) {
+  if (s.status === 'ready' && (dir || jump)) s.status = 'running';
+  if (s.status !== 'running') return;
+  s.steps++;
+  s.rolling = roll && (dir !== 0 || Math.abs(s.vx) > .05);
+  const target = dir * (s.rolling ? 14 : 8);
+  const accel = s.rolling ? (dir ? 50 : 8) : 55;
+  s.vx = approach(s.vx, target, accel * DT);
+  if (s.grounded && jump) {
+    s.vy = 10;
+    s.grounded = false;
+  }
+  const oldY = s.y;
+  s.x = Math.max(.65, s.x + s.vx * DT);
+  if (s.x === .65 && s.vx < 0) s.vx = 0;
+  const floor = heightAt(s.x);
+  if (s.grounded && Number.isFinite(floor)) s.y = floor;
+  else {
+    s.grounded = false;
+    s.vy -= 28 * DT;
+    s.y += s.vy * DT;
+    // A runner below the counter cannot climb back through its underside.
+    if (s.vy <= 0 && oldY >= floor - .08 && s.y <= floor) {
+      s.vy = 0;
+      s.y = floor;
+      s.grounded = true;
+    }
+  }
+  if (s.y < -4) s.status = 'fell';
+  if (s.x >= FINISH && s.grounded) s.status = 'finished';
+}
+function autoStep(s, roll) {
+  advance(s, 1, roll, s.x >= TAKEOFF && s.x <= 27 && s.grounded);
+}
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const canvas = $('game'), ctx = canvas.getContext('2d');
+const W = 1200, H = 444, unit = 30;
+const PX = x => unit*x, PY = y => 351-unit*y;
+const art = document.createElement('canvas');
+art.width = W*2; art.height = H*2;
+const bg = art.getContext('2d');
+bg.scale(2,2);
+function rect(c,x,y,w,h,color,r=0) {
+  c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,r);c.fill();
+}
+function oval(c,x,y,rx,ry,color,angle=0) {
+  c.fillStyle=color;c.beginPath();c.ellipse(x,y,rx,ry,angle,0,Math.PI*2);c.fill();
+}
+function shape(c,points,color) {
+  c.fillStyle=color;c.beginPath();for (const [x,y] of points)c.lineTo(x,y);c.closePath();c.fill();
+}
+function line(c,points,color,w=3) {
+  c.strokeStyle=color;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();for (const [x,y] of points)c.lineTo(x,y);c.stroke();
+}
+function label(c,t,x,y,size,color,align='center') {
+  c.fillStyle=color;c.textAlign=align;c.font='bold '+size+'px system-ui';c.fillText(t,x,y);
+}
+function plant(x,y,k) {
+  const c=bg;c.save();c.translate(x,y);c.scale(k,k);
+  for (const [dx,dy,a] of [[-25,-55,-.95],[18,-62,.75],[0,-88,.14],[-13,-72,-.42],[33,-39,1.23]]) {
+    line(c,[[0,-26],[dx,dy]],'#397e66',3);
+    oval(c,dx,dy,11,22,dx<0?'#438f73':'#6bad6b',a);
+  }
+  shape(c,[[-28,-38],[28,-38],[21,0],[-21,0]],'#ce6d42');
+  rect(c,-31,-43,62,10,'#f39761',4);rect(c,-14,-29,6,20,'#eda36e',3);c.restore();
+}
+function paintKitchen() {
+  const c=bg;
+  rect(c,0,0,W,H,'#e1eee0');
+  for(let y=-38;y<360;y+=58) for(let x=-25;x<W;x+=68) {
+    rect(c,x,y,65,55,((x+25)/68+(y+38)/58)%4===0?'#a6d4ca':'#b0dcd1',5);
+    rect(c,x+6,y+5,39,2,'#c6e7d9',1);
+  }
+  // A sunny window with distant hills, rooftops and a sill.
+  rect(c,351,-26,395,254,'#638e813b',14);
+  rect(c,344,-30,395,249,'#f4d4a1',12);rect(c,355,-28,373,236,'#fff6d9',7);
+  c.save();c.beginPath();c.rect(368,0,347,196);c.clip();
+  const sky=c.createLinearGradient(0,0,0,196);sky.addColorStop(0,'#89cfeb');sky.addColorStop(1,'#ffebbd');rect(c,365,0,352,197,sky);
+  oval(c,639,58,43,43,'#ffebae');oval(c,639,58,32,32,'#ffcc57');
+  for(const [x,y] of [[413,62],[578,93],[692,24]]) {
+    oval(c,x,y,45,9,'#fff9df');oval(c,x-7,y-8,23,14,'#fff9df');oval(c,x+17,y-4,17,10,'#fff9df');
+  }
+  oval(c,624,227,210,109,'#96bc86');oval(c,402,210,150,92,'#79ad7f');
+  for(const [x,y] of [[402,147],[443,139],[572,160],[668,146]]) {
+    rect(c,x,y,43,53,'#fff1cc');shape(c,[[x-5,y],[x+20,y-20],[x+48,y]],'#d98059');
+    rect(c,x+17,y+11,10,15,'#4f9293',2);
+  }
+  oval(c,502,223,185,50,'#599879');c.restore();
+  rect(c,535,0,12,204,'#fffbdf');rect(c,362,92,353,10,'#fffbdf');
+  rect(c,330,210,423,15,'#c68552',6);rect(c,329,207,425,9,'#ffe7b6',4);
+  plant(683,207,.78);
+  // Copper pans and a striped towel.
+  rect(c,21,35,271,8,'#45726a',4);
+  for(const [x,y,r] of [[75,130,40],[171,106,31]]) {
+    rect(c,x-6,37,12,74,'#4f6660',6);oval(c,x,46,3,5,'#dddbad');
+    oval(c,x+3,y+5,r+3,r+3,'#729c90');oval(c,x,y,r+3,r+3,'#88472f');
+    oval(c,x,y,r,r,'#d57e4a');oval(c,x,y,r-7,r-7,'#f3a35f');oval(c,x+2,y+3,r-11,r-11,'#cf6e3a');
+  }
+  rect(c,229,37,49,113,'#fcf0ce',4);
+  for(let x=236;x<277;x+=13)rect(c,x,38,5,112,'#e9956d');
+  rect(c,229,136,49,5,'#ea8858');
+  // Shelf, jars and enamel kettle.
+  rect(c,826,103,355,15,'#82523b',4);rect(c,822,99,362,11,'#f3b86d',5);
+  for(const [x,y,w,fill] of [[849,46,55,'#ffe6a5'],[921,22,59,'#e09163'],[996,39,52,'#fff4d6']]){
+    rect(c,x,y,w,99-y,'#eaf4db',9);rect(c,x+4,y+14,w-8,81-y,fill,5);
+    rect(c,x-1,y-4,w+2,12,'#935b3e',5);rect(c,x+9,y+10,5,26,'#fffdf1',3);
+  }
+  plant(1112,98,.84);
+  rect(c,945,292,135,12,'#96522f',5);rect(c,940,290,144,8,'#f1bf78',4);
+  oval(c,1030,284,49,6,'#648a7940');
+  c.lineWidth=9;c.strokeStyle='#486558';c.beginPath();c.arc(1030,226,38,Math.PI,2*Math.PI);c.stroke();
+  shape(c,[[1003,245],[963,222],[952,222],[979,267],[1003,275]],'#d9613c');
+  rect(c,986,229,89,64,'#e97349',28);rect(c,999,220,62,12,'#b95338',6);
+  rect(c,1021,211,18,11,'#364d4c',5);oval(c,1005,248,6,11,'#ffb58a',.4);
+  for(let i=0;i<4;i++) {
+    rect(c,91+i*2,253-i*11,116-i*4,10,'#608c80',5);
+    rect(c,88+i*2,251-i*11,122-i*4,7,'#fff9e4',4);
+  }
+  rect(c,82,263,250,12,'#945e40',5);rect(c,82,260,250,7,'#ffcf8c',3);
+  plant(293,260,1.06);
+  // Cabinets sit below the two solid countertop segments.
+  rect(c,0,350,W,100,'#31575a');
+  for(let x=0;x<W;x+=126) {
+    rect(c,x+4,361,117,105,'#568a84',5);rect(c,x+12,369,101,90,'#427870',4);
+    rect(c,x+20,377,85,80,'#508480',2);rect(c,x+44,388,37,8,'#f1c686',4);
+  }
+  rect(c,809,311,92,136,'#234148');rect(c,817,328,76,116,'#418795',7);
+  for(let y=348;y<H;y+=19)for(let x=816;x<890;x+=20)oval(c,x+10,y,11,4,'#8dc6cc');
+  for(const piece of [COURSE.slice(0,6), COURSE.slice(6)]) {
+    const edge=piece.map(([x,y])=>[PX(x),PY(y)]);
+    shape(c,[...edge,...edge.slice().reverse().map(([x,y])=>[x,y+98])],'#a7613a');
+    for(const [offset,col,width] of [[12,'#633d31',25],[10,'#eb9e5d',20],[3,'#ffda90',7],[33,'#81492f',3],[73,'#8c4f32',2]]) {
+      line(c,edge.map(([x,y])=>[x,y+offset]),col,width);
+    }
+  }
+  // Sprinkle inlaid grain marks along the cutting board.
+  for(let x=21;x<1185;x+=53) {
+    if(x>785&&x<904)continue;
+    const y=PY(heightAt(x/unit));
+    for(const off of [47,60])line(c,[[x,y+off],[x+16,y+off+1.5]],'#ce8050',3);
+  }
+  for(let j=0;j<3;j++) {
+    const x=699+j*20;line(c,[[x,286],[x+8,292],[x,298]],'#9b4b1b',5);
+  }
+  rect(c,752,298,42,7,'#ffe57d',3);
+  line(c,[[811,378],[811,390],[899,390],[899,378]],'#ffe6af',2);
+  rect(c,819,396,72,26,'#183535',6);label(c,'3 units',855,415,16,'#fff4cd');
+  const flag=PX(FINISH);
+  rect(c,flag-3,185,6,122,'#485654',3);
+  shape(c,[[flag,187],[flag+65,187],[flag+52,205],[flag+65,223],[flag,223]],'#fc7049');
+  for(let y=0;y<3;y++)for(let x=0;x<4;x++)if((x+y)%2===0)rect(c,flag+x*12,187+y*12,12,12,'#fff6d9');
+  oval(c,flag,184,7,7,'#ffb43b');
+}
+function drawEgg(s, tint, badge) {
+  const c=ctx, x=PX(s.x), y=PY(s.y)-24;
+  if (s.grounded) oval(c,x,y+24,22,4,'#3d302d45');
+  if (s.status==='running' && Math.abs(s.vx)>8) {
+    for(let j=-1;j<=1;j++)line(c,[[x-27*Math.sign(s.vx),y+j*8],[x-(j===0?53:42)*Math.sign(s.vx),y+j*8]],'#fffde1',3);
+  }
+  c.save();c.translate(x,y);
+  if (!reduceMotion.matches) c.rotate((s.x-2.1)*Math.PI*2/3);
+  c.beginPath();c.moveTo(0,-26);
+  c.bezierCurveTo(15,-26,33,24,0,24);c.bezierCurveTo(-33,24,-15,-26,0,-26);
+  c.fillStyle=tint;c.fill();c.strokeStyle='#503b34';c.lineWidth=3;c.stroke();
+  oval(c,-7,-13,3,6,'#fff9ed',.45);
+  for(const side of [-1,1]){
+    oval(c,7*side,1,2.3,3.5,'#3d3432');oval(c,11*side,7,4,2.5,'#ee9875');
+  }
+  c.beginPath();c.arc(0,4,3,0,Math.PI);c.strokeStyle='#3d3432';c.lineWidth=1.8;c.stroke();c.restore();
+  if(badge) {
+    rect(c,x-22,y-54,44,22,tint,7);label(c,badge,x,y-38,15,'#163434');
+  }
+}
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let comparison=false, runners=[], best=Infinity, jumpQueued=false, previous=0, accumulator=0;
+const held=new Map();
+function down(key){return [...held.values()].includes(key)}
+function release(){held.clear();jumpQueued=false;for(const b of $('pad').children)b.dataset.down='false'}
+function reset(compare=comparison) {
+  comparison=compare;
+  release();
+  runners=compare?[newRun(),newRun()]:[newRun()];
+  accumulator=0;
+  $('play').setAttribute('aria-pressed',String(!compare));
+  $('compare').setAttribute('aria-pressed',String(compare));
+  $('pad').hidden=$('keys').hidden=$('bestStat').hidden=compare;
+  $('label1').textContent=compare?'Run · 8 u/s':'Speed';
+  $('label2').textContent=compare?'Roll · 14 u/s':'Time';
+  $('hint').textContent=compare?'Both eggs jump at the yellow stripe. Watch the difference in finish times.':'Roll down the ramp. Jump over the sink to reach the flag.';
+  $('state').textContent=compare?'Comparing':'Ready';
+}
+function seconds(s){return (s.steps*DT).toFixed(2)+' s'}
+function tick(){
+  const s=runners[0];
+  if (s.status==='finished'||s.status==='fell')return;
+  if(comparison){
+    autoStep(s,false);autoStep(runners[1],true);
+    if(s.status==='finished'){
+      $('state').textContent='Complete';
+      const delta=(s.steps-runners[1].steps)*DT;
+      $('hint').textContent='Rolling finished '+delta.toFixed(2)+' seconds sooner. Restart to replay, or choose Play to try it yourself.';
+    }
+  }else{
+    advance(s,Number(down('right'))-Number(down('left')),down('roll'),jumpQueued);
+    jumpQueued=false;
+    if(s.status==='finished'){
+      best=Math.min(best,s.steps*DT);$('best').textContent=best.toFixed(2)+' s';
+      $('state').textContent='Finished';$('hint').textContent='Across in '+seconds(s)+'! Press R or Restart to beat your time.';
+    }else if(s.status==='fell'){
+      $('state').textContent='Splash';$('hint').textContent='Into the sink! Restart and jump when you reach the yellow stripe.';
+    }else if(s.status==='running') $('state').textContent=s.rolling?'Rolling':'Running';
+  }
+}
+function render(){
+  const s=runners[0];
+  ctx.drawImage(art,0,0,W,H);
+  if(comparison){
+    drawEgg(runners[1].status==='finished' ? {...runners[1], x:38.4} : runners[1],'#ffbf67','14');
+    if(Math.abs(s.x-runners[1].x)>1.5 || s.status==='finished')drawEgg(s,'#fef9dd','8');
+    $('first').textContent=seconds(s);$('second').textContent=seconds(runners[1]);
+  }else{
+    drawEgg(s,'#fff3cf');
+    $('first').textContent=Math.abs(s.vx).toFixed(1)+' u/s';$('second').textContent=seconds(s);
+  }
+  if(s.status==='fell'||s.status==='finished'){
+    rect(ctx,392,120,416,108,'#183535f5',19);
+    label(ctx,s.status==='fell'?'Splash!':comparison?'Comparison complete':'Finish!  '+seconds(s),600,167,29,'#fff8d8');
+    label(ctx,comparison?'8 u/s: '+seconds(s)+'     14 u/s: '+seconds(runners[1]):'Press R or Restart to retry',600,202,19,'#ffd577');
+  }
+}
+function frame(now){
+  accumulator+=Math.min(.1,(now-previous)/1000);previous=now;
+  while(accumulator>=DT){tick();accumulator-=DT}
+  const snapshot = runners[0].status + ':' + runners[0].steps + ':' + comparison;
+  if (frame.last !== snapshot) {render();frame.last=snapshot}
+  requestAnimationFrame(frame);
+}
+const mapping={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'jump',ShiftLeft:'roll',ShiftRight:'roll'};
+addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.code==='KeyR'){if(!e.repeat)reset();return}
+  if(!mapping[e.code]||comparison)return;
+  if(e.code==='Space'&&e.target.matches('button,a'))return;
+  e.preventDefault();
+  if(e.repeat)return;
+  if(e.code!=='Space')canvas.focus({preventScroll:true});
+  if(e.code==='Space')jumpQueued=true;
+  else held.set(e.code,mapping[e.code]);
+});
+addEventListener('keyup',e=>held.delete(e.code));
+addEventListener('blur',release);
+for(const b of $('pad').children){
+  b.addEventListener('pointerdown',e=>{
+    e.preventDefault();b.setPointerCapture(e.pointerId);b.dataset.down='true';
+    if(b.dataset.key==='jump')jumpQueued=true;
+    else held.set(e.pointerId,b.dataset.key);
+  });
+  b.addEventListener('lostpointercapture',e=>{held.delete(e.pointerId);b.dataset.down='false'});
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+}
+function activate(mode){reset(mode);canvas.focus({preventScroll:true})}
+$('compare').onclick=()=>activate(true);
+$('play').onclick=()=>activate(false);
+$('reset').onclick=()=>activate(comparison);
+paintKitchen();reset(false);
+canvas.width=W*2;canvas.height=H*2;ctx.scale(2,2);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
