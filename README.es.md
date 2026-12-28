@@ -6,6 +6,12 @@ Estudio Ingeniería en Desarrollo de Videojuegos en AMERIKE. Me interesa cómo u
 
 [Mis juegos en itch.io](https://rina21.itch.io/) · [LinkedIn](https://www.linkedin.com/in/eduardo-reyes-romero-7870a3212/) · [English](README.md)
 
+## [RESONOVA](https://github.com/Asaka123361/Asaka123361/blob/main/projects/resonova/README.es.md) · Ritmo y exploración
+
+Programé un piano de cuatro carriles con **13 mapas de prueba** y una misión en la que el jugador arma una canción reuniendo tres pistas en cualquier orden. Los resultados permiten distinguir una tendencia a tocar tarde de una falta de regularidad.
+
+[Ver las mecánicas y capturas](https://github.com/Asaka123361/Asaka123361/blob/main/projects/resonova/README.es.md) · [Descargar CV en español](https://github.com/Asaka123361/Asaka123361/blob/main/docs/Eduardo-Reyes-ES.pdf) · [English résumé](https://github.com/Asaka123361/Asaka123361/blob/main/docs/Eduardo-Reyes-EN.pdf)
+
 ## Prueba la mecánica de A Toda Cáscara
 
 ![Comparación de carrera y rodada en una cocina de la adaptación web](docs/kitchen-sprint.png)

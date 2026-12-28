@@ -6,6 +6,12 @@ I build 2D movement systems and design levels around what the player can do. I s
 
 [Play my games](https://rina21.itch.io/) · [LinkedIn](https://www.linkedin.com/in/eduardo-reyes-romero-7870a3212/) · [Español](https://github.com/Asaka123361/Asaka123361/blob/main/README.es.md)
 
+## [RESONOVA](https://github.com/Asaka123361/Asaka123361/tree/main/projects/resonova) · Rhythm and RPG systems
+
+I built a four-lane piano with **13 test charts** and a separate quest where the player combines three musical layers in any order. The results screen distinguishes a consistent timing bias from inconsistent timing.
+
+[See the gameplay and timing breakdown](https://github.com/Asaka123361/Asaka123361/tree/main/projects/resonova) · [Descargar CV en español](https://github.com/Asaka123361/Asaka123361/blob/main/docs/Eduardo-Reyes-ES.pdf) · [Download my résumé](https://github.com/Asaka123361/Asaka123361/blob/main/docs/Eduardo-Reyes-EN.pdf)
+
 ## A Toda Cáscara — what changes when you roll?
 
 [![Two eggs racing across a kitchen in the playable web adaptation. The target speeds are 8 and 14 units per second.](https://raw.githubusercontent.com/Asaka123361/Asaka123361/main/docs/kitchen-sprint.png)](https://github.com/Asaka123361/Asaka123361/tree/main/projects/a-toda-cascara)
