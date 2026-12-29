@@ -4,7 +4,7 @@
 
 Estudio Ingeniería en Desarrollo de Videojuegos en AMERIKE. Me interesa cómo una decisión de programación cambia la forma de recorrer un nivel. Busco mi primera oportunidad profesional en gameplay, de preferencia a distancia.
 
-[Portafolio interactivo](https://eduardo-reyes-games.pleasantwaffle17.chatgpt.site/) · [Mis juegos en itch.io](https://rina21.itch.io/) · [LinkedIn](https://www.linkedin.com/in/eduardo-reyes-romero-7870a3212/) · [English](README.md)
+[Portafolio interactivo](https://asaka123361.github.io/portfolio/) · [Mis juegos en itch.io](https://rina21.itch.io/) · [LinkedIn](https://www.linkedin.com/in/eduardo-reyes-romero-7870a3212/) · [English](README.md)
 
 ## [RESONOVA](https://github.com/Asaka123361/Asaka123361/blob/main/projects/resonova/README.es.md) · Ritmo y exploración
 
