@@ -4,7 +4,7 @@
 
 I build 2D movement systems and design levels around what the player can do. I study Game Development Engineering at AMERIKE and bring a background in 2D animation and 3D modeling. I'm looking for a junior gameplay role or internship, preferably remote.
 
-[Play my games](https://rina21.itch.io/) · [LinkedIn](https://www.linkedin.com/in/eduardo-reyes-romero-7870a3212/) · [Español](https://github.com/Asaka123361/Asaka123361/blob/main/README.es.md)
+[Interactive portfolio](https://eduardo-reyes-games.pleasantwaffle17.chatgpt.site/) · [Play my games](https://rina21.itch.io/) · [LinkedIn](https://www.linkedin.com/in/eduardo-reyes-romero-7870a3212/) · [Español](https://github.com/Asaka123361/Asaka123361/blob/main/README.es.md)
 
 ## [RESONOVA](https://github.com/Asaka123361/Asaka123361/tree/main/projects/resonova) · Rhythm and RPG systems
 
