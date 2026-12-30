@@ -36,6 +36,13 @@ En el [juego para Windows](https://rina21.itch.io/a-toda-cascara) integré el mo
 - [The Final Mask](https://danny-space-01.itch.io/the-final-mask). Colaboré en programación, arte y materiales promocionales para un RPG de terror por turnos.
 - [Silent Light](https://ingridn.itch.io/sacramentum). Participé como dibujante en un equipo de cuatro personas.
 
-Estudié previamente en ESDIE y ESCENA Animación. En 2026 participé en Global Game Jam México, Mini Game Work Jam de patrimonio subacuático y Spooky Jam. Trabajo en español e inglés.
+Estudié previamente en ESDIE y ESCENA Animación. Trabajo en español e inglés.
+
+## Formación complementaria y participación
+
+- **Code.org** · Completé *The Hour of A.I.*
+- **Universidad ESDIE** · Asistí a las clases magistrales *Iníciate en Godot*, *itch.io* y *MetaHuman Creator en Unreal*.
+- **Mini Game Work Jam 2026** · Participé en el desarrollo de un juego sobre patrimonio subacuático. Recibí una constancia de la CNCPC del INAH y Mermelada de Juegos en julio de 2026 y otra de la Universidad ESDIE.
+- **Universidad ESDIE** · Participé en Global Game Jam México 2026 y Spooky Jam 2026: Analog Horror.
 
 [Créditos y pruebas de los ejemplos](docs/verification.md)
