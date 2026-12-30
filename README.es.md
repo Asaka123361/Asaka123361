@@ -4,7 +4,7 @@
 
 Estudio Ingeniería en Desarrollo de Videojuegos en AMERIKE. Me interesa cómo una decisión de programación cambia la forma de recorrer un nivel. Busco mi primera oportunidad profesional en gameplay, de preferencia a distancia.
 
-[Portafolio interactivo](https://asaka123361.github.io/portfolio/) · [Mis juegos en itch.io](https://rina21.itch.io/) · [LinkedIn](https://www.linkedin.com/in/eduardo-reyes-romero-7870a3212/) · [English](README.md)
+[Portafolio interactivo](https://asaka123361.github.io/portfolio/) · [Servicios y demos web](https://asaka123361.github.io/portfolio/web/) · [Mis juegos en itch.io](https://rina21.itch.io/) · [LinkedIn](https://www.linkedin.com/in/eduardo-reyes-romero-7870a3212/) · [English](README.md)
 
 ## [RESONOVA](https://github.com/Asaka123361/Asaka123361/blob/main/projects/resonova/README.es.md) · Ritmo y exploración
 
@@ -28,6 +28,12 @@ En el [juego para Windows](https://rina21.itch.io/a-toda-cascara) integré el mo
 | [Caracol](projects/snail-climb/) | Detecta paredes y permite trepar y pasar al borde superior | [Lógica de escalada](projects/snail-climb/EscaladaCaracol.cs) |
 | [RPG por turnos](projects/turn-based-rpg/) | Combate de consola con tres clases y pociones | Ejecuta `dotnet run` en su carpeta con el SDK de .NET 10 |
 | [Interfaz de Unity](projects/unity-ui/) | Permite sumar con ambos botones del mouse sin duplicar el evento | [Componente del botón](projects/unity-ui/InflarTeto.cs) |
+
+## Proyectos web y servicios
+
+Desarrollé tres demos para negocios ficticios con **HTML, CSS y JavaScript**. En [Miga y Chile](https://asaka123361.github.io/portfolio/web/menu.html) puedes armar un pedido y calcular el total. [FILO](https://asaka123361.github.io/portfolio/web/citas.html) permite preparar una solicitud de cita. En [asa.](https://asaka123361.github.io/portfolio/web/tienda.html) puedes filtrar piezas y reunirlas en una consulta.
+
+También ofrezco prototipos y corrección de errores en **Unity 2D**, menús y HUD, sistemas de ritmo y puntuación, páginas para juegos independientes y ajustes de diseño para móviles.
 
 ## Juegos publicados y colaboraciones
 

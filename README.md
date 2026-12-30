@@ -4,7 +4,7 @@
 
 I build 2D movement systems and design levels around what the player can do. I study Game Development Engineering at AMERIKE and bring a background in 2D animation and 3D modeling. I'm looking for a junior gameplay role or internship, preferably remote.
 
-[Interactive portfolio](https://asaka123361.github.io/portfolio/) · [Play my games](https://rina21.itch.io/) · [LinkedIn](https://www.linkedin.com/in/eduardo-reyes-romero-7870a3212/) · [Español](https://github.com/Asaka123361/Asaka123361/blob/main/README.es.md)
+[Interactive portfolio](https://asaka123361.github.io/portfolio/) · [Web services and demos](https://asaka123361.github.io/portfolio/web/) · [Play my games](https://rina21.itch.io/) · [LinkedIn](https://www.linkedin.com/in/eduardo-reyes-romero-7870a3212/) · [Español](https://github.com/Asaka123361/Asaka123361/blob/main/README.es.md)
 
 ## [RESONOVA](https://github.com/Asaka123361/Asaka123361/tree/main/projects/resonova) · Rhythm and RPG systems
 
@@ -32,6 +32,12 @@ I integrated the egg’s movement and built the kitchen level. Rolling changes t
 | [Caracol](https://github.com/Asaka123361/Asaka123361/tree/main/projects/snail-climb) | Wall detection, climbing and a cancellable ledge transition | Unity 6, 2D |
 | [Turn-based RPG](https://github.com/Asaka123361/Asaka123361/tree/main/projects/turn-based-rpg) | Character classes, item limits and turn order, with five test scenarios | .NET 10 |
 | [Unity UI clicker](https://github.com/Asaka123361/Asaka123361/tree/main/projects/unity-ui) | Left and right clicks share one scoring event | Unity UI |
+
+## Web projects and services
+
+I built three demos for fictional businesses with **HTML, CSS and JavaScript**. Build a takeout order and check the total in [Miga y Chile](https://asaka123361.github.io/portfolio/web/menu.html), prepare an appointment request in [FILO](https://asaka123361.github.io/portfolio/web/citas.html) or filter ceramics and put together an inquiry in [asa.](https://asaka123361.github.io/portfolio/web/tienda.html).
+
+I also offer **Unity 2D** prototyping and bug fixes, menus and HUDs, rhythm timing and scoring, indie game landing pages and mobile layout fixes.
 
 ## More games
 
