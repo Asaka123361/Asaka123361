@@ -47,7 +47,13 @@ Conservación-INAH included **KAXEN** in its [underwater heritage collection](ht
 ## Background
 
 - Game Development Engineering at AMERIKE, with previous coursework at ESDIE and ESCENA Animación.
-- Global Game Jam México, Mini Game Work Jam on underwater heritage and Spooky Jam in 2026.
 - C#, Unity 2D, RPG Maker MV, Bitsy, Illustrator, Animate and After Effects. Native Spanish and advanced English.
+
+## Courses and participation
+
+- **Code.org** · Completed *The Hour of A.I.*
+- **Universidad ESDIE** · Attended the masterclasses *Iníciate en Godot*, *itch.io* and *MetaHuman Creator en Unreal*.
+- **Mini Game Work Jam 2026** · Developed an underwater heritage game. Participation recognized by CNCPC–INAH and Mermelada de Juegos in July 2026, with a separate certificate from Universidad ESDIE.
+- **Universidad ESDIE** · Participated in Global Game Jam México 2026 and Spooky Jam 2026: Analog Horror.
 
 [Project credits and verification notes](https://github.com/Asaka123361/Asaka123361/blob/main/docs/verification.md)
